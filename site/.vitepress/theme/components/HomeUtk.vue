@@ -3,14 +3,12 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as wheelData } from '@data/wheel.data'
 import HomeSection from './HomeSection.vue'
-import LoopVideo from './LoopVideo.vue'
 import UtkWheel from './UtkWheel.vue'
 
 // The Urban Toolkit section, kept short (owner): UTK on the left (its note is the slot, written in index.md), the
-// UTK wheel beside it, and one row per category the home page shows, stacked as tall as the wheel (owner). Each
-// row's name is its only link (owner). On a wide screen an arrow joins each row to its category's arc, drawn
-// once the page is laid out (frontmatter `utk` and `cards`). Each row's clip or picture is a small thumbnail of
-// the same size.
+// UTK wheel beside it, and one row per category the home page shows: the tool's logo, its name (the row's only
+// link, owner) and a few lines about it. On a wide screen a straight, level arrow joins each row's logo to its
+// category's arc, drawn once the page is laid out (frontmatter `utk` and `cards`).
 interface Card {
   // A category id from urbantk.org's categories.yaml: the arc the row's arrow starts from.
   category: string
@@ -18,12 +16,10 @@ interface Card {
   link: string
   // A second name shown after the linked one, unlinked.
   also?: string
+  // The tool's logo, or, for a tool without one, a few letters shown on its category's color.
+  logo?: string
+  monogram?: string
   text: string
-  video?: string
-  poster?: string
-  label?: string
-  image?: string
-  alt?: string
 }
 interface Arrow {
   id: string
@@ -41,54 +37,57 @@ const utk = frontmatter.value.utk as { name: string }
 const cards = (frontmatter.value.cards ?? []) as Card[]
 
 const grid = ref<HTMLElement | null>(null)
-const main = ref<HTMLElement | null>(null)
 const wheel = ref<{ $el: HTMLElement } | null>(null)
-// Each row's name: where its arrow points.
+// Each row's logo: where its arrow points.
 const targets: (HTMLElement | null)[] = []
 const arrows = ref<Arrow[]>([])
 
 const TAU = 2 * Math.PI
 const fixed = (v: number) => v.toFixed(1)
 
-// The direction from the wheel to a row, moved onto the row's arc (a little in from its ends) when it points
-// past it, so the arrow leaves the arc on the side that faces the row.
-function onArc(angle: number, a0: number, a1: number): number {
-  const lo = a0 + 0.15
-  const hi = a1 - 0.15
-  let a = angle
-  while (a < lo) a += TAU
-  while (a >= lo + TAU) a -= TAU
-  if (a <= hi) return a
-  return a - hi < lo + TAU - a ? hi : lo
+// A monogram's color: its category's, as the arc's label shows it.
+function monogramStyle(card: Card) {
+  const arc = wheelData?.arcs.find((a) => a.id === card.category)
+  return arc ? { '--fm-mono': arc.inkLight } : {}
+}
+
+// The heights, from the wheel's center, at which an arc of radius r faces right, so that a level line drawn from
+// it to the right crosses nothing else of the wheel; null for an arc on the wheel's left half.
+function facingRight(a0: number, a1: number, r: number): [number, number] | null {
+  let from = a0
+  while (from >= Math.PI) from -= TAU
+  while (from < -Math.PI) from += TAU
+  const to = Math.min(from + (a1 - a0), Math.PI / 2)
+  from = Math.max(from, -Math.PI / 2)
+  return from < to ? [r * Math.sin(from), r * Math.sin(to)] : null
 }
 
 function draw() {
   const box = grid.value?.getBoundingClientRect()
-  const left = main.value?.getBoundingClientRect()
   const w = wheel.value?.$el?.getBoundingClientRect()
-  if (!wheelData || !box || !left || !w || !window.matchMedia(WIDE).matches) {
+  if (!wheelData || !box || !w || !window.matchMedia(WIDE).matches) {
     arrows.value = []
     return
   }
   const cx = w.left + w.width / 2 - box.left
   const cy = w.top + w.height / 2 - box.top
-  const r = wheelData.outer * w.width + 3
+  // A little off the arcs, clear of the labels that reach their edge.
+  const r = wheelData.outer * w.width + 6
   arrows.value = cards.flatMap((card, i) => {
     const arc = wheelData!.arcs.find((a) => a.id === card.category)
     const target = targets[i]
-    if (!arc || !target) return []
+    const range = arc && facingRight(arc.a0, arc.a1, r)
+    if (!arc || !target || !range) return []
     const t = target.getBoundingClientRect()
     const tx = t.left - box.left - 6
-    const ty = t.top + t.height / 2 - box.top
-    const angle = onArc(Math.atan2(ty - cy, tx - cx), arc.a0, arc.a1)
-    const sx = cx + r * Math.cos(angle)
-    const sy = cy + r * Math.sin(angle)
-    // It leaves the arc sideways, climbs or drops in the gap between the wheel and the rows, and comes in level
-    // with the name.
-    const gx = (left.right - box.left + tx) / 2
-    const ex = tx - 8
-    const d = `M${fixed(sx)} ${fixed(sy)} C${fixed(gx)} ${fixed(sy)} ${fixed(gx)} ${fixed(ty)} ${fixed(ex)} ${fixed(ty)}`
-    const head = `M${fixed(tx)} ${fixed(ty)} L${fixed(tx - 9)} ${fixed(ty - 5)} L${fixed(tx - 9)} ${fixed(ty + 5)} Z`
+    // Level with the logo's middle, kept 6px in from the ends of the arc's right-facing part; the styles space
+    // the rows so that it needs no moving.
+    const lo = range[0] + 6
+    const dy = Math.min(Math.max(t.top + t.height / 2 - box.top - cy, lo), Math.max(lo, range[1] - 6))
+    const y = cy + dy
+    const sx = cx + Math.sqrt(r * r - dy * dy)
+    const d = `M${fixed(sx)} ${fixed(y)} H${fixed(tx - 8)}`
+    const head = `M${fixed(tx)} ${fixed(y)} L${fixed(tx - 9)} ${fixed(y - 5)} L${fixed(tx - 9)} ${fixed(y + 5)} Z`
     return [{ id: card.category, d, head, light: arc.inkLight, dark: arc.inkDark }]
   })
 }
@@ -112,7 +111,7 @@ onBeforeUnmount(() => observer?.disconnect())
           <path class="fm-utk-head" :d="arrow.head" />
         </g>
       </svg>
-      <article ref="main" class="fm-utk-main">
+      <article class="fm-utk-main">
         <div class="fm-utk-about">
           <h3 class="fm-utk-name">{{ utk.name }}</h3>
           <div class="fm-utk-text"><slot /></div>
@@ -121,15 +120,17 @@ onBeforeUnmount(() => observer?.disconnect())
       </article>
       <div class="fm-utk-cards">
         <article v-for="(card, i) in cards" :key="card.category" class="fm-utk-card">
+          <span :ref="(el) => (targets[i] = el as HTMLElement | null)" class="fm-utk-logo">
+            <img v-if="card.logo" :src="withBase(card.logo)" alt="" />
+            <span v-else class="fm-utk-mono" :style="monogramStyle(card)" aria-hidden="true">{{ card.monogram }}</span>
+          </span>
           <div>
-            <h3 :ref="(el) => (targets[i] = el as HTMLElement | null)" class="fm-utk-name">
+            <h3 class="fm-utk-name">
               <a :href="card.link" target="_blank" rel="noopener">{{ card.name }}</a
               ><template v-if="card.also"> + {{ card.also }}</template>
             </h3>
             <p class="fm-utk-text">{{ card.text }}</p>
           </div>
-          <LoopVideo v-if="card.video" :src="card.video" :poster="card.poster ?? ''" :label="card.label ?? card.name" :w="750" :h="608" />
-          <img v-else-if="card.image" class="fm-utk-picture" :src="withBase(card.image)" :alt="card.alt ?? card.name" width="960" height="540" loading="lazy" />
         </article>
       </div>
     </div>
@@ -137,7 +138,7 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
-/* The wheel's size, which is also the height of the three rows beside it: three 70px rows and two 6px gaps. */
+/* The wheel's size. */
 .fm-utk {
   --fm-utk-h: 222px;
   position: relative;
@@ -193,11 +194,13 @@ onBeforeUnmount(() => observer?.disconnect())
   width: var(--fm-utk-h);
 }
 
-/* From WIDE up, the rows sit to the right, with room between them and the wheel for the arrows. */
+/* From WIDE up, the rows sit to the right, with room between them and the wheel for the arrows, and the middle
+   row level with the wheel's center. */
 @media (min-width: 1100px) {
   .fm-utk {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 56px;
+    align-items: center;
   }
 }
 
@@ -233,45 +236,62 @@ onBeforeUnmount(() => observer?.disconnect())
   text-decoration: underline;
 }
 
-/* Capped so that, when the rows go under the wheel on a narrower screen, each thumbnail stays near its text. */
+/* Capped in width so that, when the rows go under the wheel on a narrower screen, the text stays near its logo,
+   which there sits level with the name. */
 .fm-utk-cards {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 6px;
   max-width: 600px;
 }
 
 .fm-utk-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 86px;
-  gap: 12px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Beside the wheel: rows of one height, at least 88px, so that the logos of the first and last rows sit 94px or
+   more from the wheel's center, level with the part of the top and bottom arcs that faces the rows. */
+@media (min-width: 1100px) {
+  .fm-utk-cards {
+    grid-auto-rows: minmax(88px, 1fr);
+  }
+
+  .fm-utk-card {
+    align-items: center;
+  }
+}
+
+/* A logo on a white tile, as urbantk.org shows a project's logo, in light and dark. */
+.fm-utk-logo {
+  display: flex;
   align-items: center;
-  min-height: 70px;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--vp-c-divider);
+  overflow: hidden;
 }
 
-/* The thumbnails: the clips at their own shape, the picture cropped to it, all 86x70. */
-.fm-utk-card :deep(.fm-loop) {
-  border-radius: var(--utk-radius-sm);
+.fm-utk-logo img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
 }
 
-.fm-utk-card :deep(.fm-loop-toggle) {
-  right: 3px;
-  bottom: 3px;
-  padding: 4px;
-}
-
-.fm-utk-card :deep(.fm-loop-toggle svg) {
-  width: 10px;
-  height: 10px;
-}
-
-.fm-utk-picture {
-  display: block;
-  width: 86px;
-  height: 70px;
-  object-fit: cover;
-  object-position: left center;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--utk-radius-sm);
+.fm-utk-mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--fm-mono, var(--vp-c-brand-1));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 </style>
