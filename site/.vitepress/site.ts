@@ -15,6 +15,10 @@ export const SITE = {
     center: 'https://urbantk.org/media/brand/utk-circle.webp',
     categoriesUrl: 'https://raw.githubusercontent.com/urban-toolkit/urbantk.org/main/site/data/categories.yaml',
     papersUrl: 'https://urbantk.org/papers/?category=',
+    // Arcs clockwise from the left. Unlike urbantk.org's wheel, grammars sit on the right and knowledge bases on
+    // the left, so the arcs of the home page's tools (top, right, bottom) face their cards (owner, 12-12).
+    // Categories not named here follow, in urbantk.org's order.
+    order: ['knowledge', 'dataflow', 'grammars', 'ai'],
   },
   // The two logos in the footer, as on urbantk.org. Both are black, so dark mode shows them inverted.
   institutions: [

@@ -28,10 +28,15 @@ const name = (course: (typeof courses)[number]) =>
 .fm-courses {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* vp-raw does not stop the page's list spacing here, which pushed every card but the first down. */
+.fm-courses > li + li {
+  margin-top: 0;
 }
 
 .fm-courses a {
@@ -40,9 +45,9 @@ const name = (course: (typeof courses)[number]) =>
   grid-template-areas:
     'code term'
     'title title';
-  gap: 4px 12px;
+  gap: 2px 12px;
   height: 100%;
-  padding: 10px 16px;
+  padding: 7px 14px;
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--utk-radius);
   background: var(--vp-c-bg-soft);

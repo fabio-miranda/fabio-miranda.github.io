@@ -39,7 +39,7 @@ import { data as grants } from '@data/grants.data'
 }
 
 .utk-grants li + li {
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .utk-grant-name {

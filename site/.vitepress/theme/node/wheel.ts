@@ -18,6 +18,9 @@ export interface Arc {
   label: string
   url: string
   d: string
+  // The arc's start and end angles in radians, clockwise from the right, so the home page can attach arrows.
+  a0: number
+  a1: number
   // Where the label goes, and its lines.
   x: number
   y: number
@@ -33,6 +36,8 @@ export interface Arc {
 export interface Wheel {
   center: string
   home: string
+  // The arcs' outer radius, as a share of the wheel's width.
+  outer: number
   arcs: Arc[]
 }
 
@@ -66,6 +71,8 @@ export interface WheelSource {
   papersUrl: string
   center: string
   home: string
+  // Category ids in the order their arcs go round; the rest follow in the file's order.
+  order?: string[]
 }
 
 // Null when urbantk.org's data cannot be read: the home page then shows the logo alone.
@@ -84,7 +91,9 @@ export async function loadWheel(source: WheelSource): Promise<Wheel | null> {
     console.warn(`UTK wheel: urbantk.org's categories.yaml did not parse:\n${describe(parsed.error)}`)
     return null
   }
-  const categories = parsed.data
+  const order = source.order ?? []
+  const named = order.flatMap((id) => parsed.data.filter((c) => c.id === id))
+  const categories = [...named, ...parsed.data.filter((c) => !order.includes(c.id))]
   const step = (2 * Math.PI) / Math.max(categories.length, 1)
   const arcs = categories.map((c, i) => {
     // Clockwise from the left, each category centered on its slot.
@@ -100,6 +109,8 @@ export async function loadWheel(source: WheelSource): Promise<Wheel | null> {
       label: c.label,
       url: `${source.papersUrl}${encodeURIComponent(c.id)}`,
       d: sector(start + GAP, start + step - GAP),
+      a0: start + GAP,
+      a1: start + step - GAP,
       x,
       y,
       lines: wrap(c.label.toUpperCase(), 11),
@@ -111,5 +122,5 @@ export async function loadWheel(source: WheelSource): Promise<Wheel | null> {
       inkDark: ensureContrast(c.color, hoverDark, 4.5),
     }
   })
-  return { center: source.center, home: source.home, arcs }
+  return { center: source.center, home: source.home, outer: SECTOR_OUT / SIZE, arcs }
 }

@@ -60,7 +60,7 @@ const isMe = (author: string) => /^F(abio|\.)?\s*(M\.\s*)?Miranda$/.test(author.
 
 <style scoped>
 .utk-paper {
-  padding: 12px 0;
+  padding: 8px 0;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -108,8 +108,8 @@ const isMe = (author: string) => /^F(abio|\.)?\s*(M\.\s*)?Miranda$/.test(author.
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 5px;
 }
 
 .utk-paper-link {

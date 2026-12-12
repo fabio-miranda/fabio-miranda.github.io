@@ -35,9 +35,9 @@ const year = new Date().getFullYear()
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  gap: 10px;
+  padding-top: 14px;
+  padding-bottom: 14px;
   text-align: center;
 }
 

@@ -14,27 +14,15 @@
   flex: 1 0 auto;
 }
 
-/* Home hero: name, role, bio and links on the left; the photo (HeroPhoto, in the image slot) on the right.
+/* Home hero: name, bio and links on the left; the photo (HeroPhoto, in the image slot) on the right.
    The hero sits under the bar (VitePress pulls it up by the bar's height), so its top padding includes it. */
 .VPHome .VPHero {
-  padding-top: calc(var(--vp-nav-height) + 24px);
+  padding-top: calc(var(--vp-nav-height) + 16px);
   padding-bottom: 0;
 }
 
 .VPHome {
-  margin-bottom: 24px !important;
-}
-
-.VPHero .actions {
-  padding-top: 20px !important;
-}
-
-.VPHero .actions .VPButton {
-  min-width: 96px;
-  padding: 0 14px;
-  text-align: center;
-  font-size: 13px !important;
-  line-height: 34px !important;
+  margin-bottom: 16px !important;
 }
 
 .VPHero .name {
@@ -127,11 +115,11 @@
 }
 
 .utk-section {
-  padding: 32px 0 0;
+  padding: 24px 0 0;
 }
 
 .utk-section-header {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .utk-section-title {
@@ -139,7 +127,7 @@
   padding: 0 !important;
   border: 0 !important;
   color: var(--vp-c-brand-1);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -148,7 +136,7 @@
 .utk-section-divider {
   width: 72px;
   height: 3px;
-  margin-top: 8px;
+  margin-top: 6px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--vp-c-brand-2), var(--vp-c-brand-1));
 }
@@ -192,7 +180,7 @@
 
 .utk-link-more {
   display: inline-flex;
-  margin-top: 10px;
+  margin-top: 6px;
   color: var(--vp-c-brand-1) !important;
   font-weight: 600;
   text-decoration: none !important;
