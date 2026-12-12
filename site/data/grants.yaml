@@ -32,6 +32,13 @@
   share: 1225000
   role: UIC PI
   url: https://oscur.org/
+- title: Aging and task-specific training to reduce falls
+  funder: NIH
+  start: 2024
+  end: 2029
+  total: 3879744
+  share: 232785
+  role: Co-I
 - name: DOCC
   title: 'Research Infrastructure: MRI: Track 2 Acquisition of Data Observation and Computation Collaboratory'
   funder: NSF
