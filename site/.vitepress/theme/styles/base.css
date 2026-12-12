@@ -33,6 +33,8 @@
   min-width: 96px;
   padding: 0 14px;
   text-align: center;
+  font-size: 13px !important;
+  line-height: 34px !important;
 }
 
 .VPHero .name {

@@ -17,8 +17,8 @@ import UtkWheel from './UtkWheel.vue'
 <style scoped>
 .fm-utk-text {
   max-width: var(--utk-text-max);
-  font-size: 1.02rem;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 .fm-utk-text :deep(p) {

@@ -25,12 +25,6 @@ hero:
     - theme: alt
       text: The Urban Toolkit
       link: https://urbantk.org/
-    - theme: alt
-      text: UTK impact
-      link: https://urbantk.org/impact/
-    - theme: alt
-      text: EVL impact
-      link: https://www.evl.uic.edu/impact/
 bio:
   - I am an Assistant Professor in the Department of Computer Science at the University of Illinois Chicago, where I build systems and cyberinfrastructure that leverage AI to help scientists, planners, and communities make sense of urban data. My group develops open-source systems that bring together visualization, data management, machine learning, and large language models, so that large and heterogeneous urban data can be explored, modeled, and shared interactively. Much of this work is part of the Urban Toolkit, an ecosystem of frameworks, tools, and methods.
   - I work closely with architects, urban planners, climate scientists, occupational therapists, transportation specialists, and acoustics researchers, and our systems are used by experts in academia, industry, and government agencies. My work has been covered by The New York Times, The Economist, Univision, Architectural Digest, Curbed, FlowingData, and MIT News, among others. It has been funded by NSF, NIH, the Spencer Foundation, IDOT, and DPI, and has received the SIGMOD Best Demo Award and Best Paper Honorable Mentions at IEEE VIS and SIBGRAPI.

@@ -35,6 +35,7 @@ export default defineConfig({
       { text: 'Courses', link: '/courses/', activeMatch: '^/courses/' },
       { text: 'Team', link: 'https://urbantk.org/team/' },
       { text: 'UTK', link: 'https://urbantk.org/' },
+      { text: 'Impact', link: 'https://urbantk.org/impact/' },
     ],
     outline: false,
     // Site settings read by the theme's components (the theme itself holds none).
