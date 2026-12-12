@@ -6,17 +6,16 @@ import HomeSection from './HomeSection.vue'
 import LoopVideo from './LoopVideo.vue'
 import UtkWheel from './UtkWheel.vue'
 
-// The Urban Toolkit section: UTK on the left (its note is the slot, written in index.md, then its links and the
-// UTK wheel), and on the right one card per category the home page shows. On a wide screen an arrow joins each
-// card to its category's arc on the wheel, drawn once the page is laid out, and the cards span the height of
-// UTK's column, from its name to the wheel's foot (owner) (frontmatter `utk` and `cards`). Clips are cut at
-// 750x608 and pictures are 16:9, the shapes the media column is sized for.
+// The Urban Toolkit section, kept short (owner): UTK on the left (its note is the slot, written in index.md, with
+// its links), the UTK wheel beside it, and one row per category the home page shows, stacked as tall as the
+// wheel (owner). On a wide screen an arrow joins each row to its category's arc, drawn once the page is laid out
+// (frontmatter `utk` and `cards`). Each row's clip or picture is a small thumbnail of the same size.
 interface Link {
   text: string
   link: string
 }
 interface Card {
-  // A category id from urbantk.org's categories.yaml: the arc the card's arrow starts from.
+  // A category id from urbantk.org's categories.yaml: the arc the row's arrow starts from.
   category: string
   name: string
   text: string
@@ -35,6 +34,9 @@ interface Arrow {
   dark: string
 }
 
+// The width from which the rows sit beside the wheel and the arrows are drawn; the styles' media rule matches it.
+const WIDE = '(min-width: 1100px)'
+
 const { frontmatter } = useData()
 const utk = frontmatter.value.utk as { name: string; links: Link[] }
 const cards = (frontmatter.value.cards ?? []) as Card[]
@@ -42,15 +44,15 @@ const cards = (frontmatter.value.cards ?? []) as Card[]
 const grid = ref<HTMLElement | null>(null)
 const main = ref<HTMLElement | null>(null)
 const wheel = ref<{ $el: HTMLElement } | null>(null)
-// Each card's name: where its arrow points.
+// Each row's name: where its arrow points.
 const targets: (HTMLElement | null)[] = []
 const arrows = ref<Arrow[]>([])
 
 const TAU = 2 * Math.PI
 const fixed = (v: number) => v.toFixed(1)
 
-// The direction from the wheel to a card, moved onto the card's arc (a little in from its ends) when it points
-// past it, so the arrow leaves the arc on the side that faces the card.
+// The direction from the wheel to a row, moved onto the row's arc (a little in from its ends) when it points
+// past it, so the arrow leaves the arc on the side that faces the row.
 function onArc(angle: number, a0: number, a1: number): number {
   const lo = a0 + 0.15
   const hi = a1 - 0.15
@@ -65,7 +67,7 @@ function draw() {
   const box = grid.value?.getBoundingClientRect()
   const left = main.value?.getBoundingClientRect()
   const w = wheel.value?.$el?.getBoundingClientRect()
-  if (!wheelData || !box || !left || !w || !window.matchMedia('(min-width: 960px)').matches) {
+  if (!wheelData || !box || !left || !w || !window.matchMedia(WIDE).matches) {
     arrows.value = []
     return
   }
@@ -77,17 +79,17 @@ function draw() {
     const target = targets[i]
     if (!arc || !target) return []
     const t = target.getBoundingClientRect()
-    const tx = t.left - box.left - 8
+    const tx = t.left - box.left - 6
     const ty = t.top + t.height / 2 - box.top
     const angle = onArc(Math.atan2(ty - cy, tx - cx), arc.a0, arc.a1)
     const sx = cx + r * Math.cos(angle)
     const sy = cy + r * Math.sin(angle)
-    // It leaves the arc sideways, climbs or drops in the gap between the columns (clear of the note), and comes
-    // in level with the name.
+    // It leaves the arc sideways, climbs or drops in the gap between the wheel and the rows, and comes in level
+    // with the name.
     const gx = (left.right - box.left + tx) / 2
-    const ex = tx - 9
+    const ex = tx - 8
     const d = `M${fixed(sx)} ${fixed(sy)} C${fixed(gx)} ${fixed(sy)} ${fixed(gx)} ${fixed(ty)} ${fixed(ex)} ${fixed(ty)}`
-    const head = `M${fixed(tx)} ${fixed(ty)} L${fixed(tx - 10)} ${fixed(ty - 5.5)} L${fixed(tx - 10)} ${fixed(ty + 5.5)} Z`
+    const head = `M${fixed(tx)} ${fixed(ty)} L${fixed(tx - 9)} ${fixed(ty - 5)} L${fixed(tx - 9)} ${fixed(ty + 5)} Z`
     return [{ id: card.category, d, head, light: arc.inkLight, dark: arc.inkDark }]
   })
 }
@@ -112,10 +114,12 @@ onBeforeUnmount(() => observer?.disconnect())
         </g>
       </svg>
       <article ref="main" class="fm-utk-main">
-        <h3 class="fm-utk-name">{{ utk.name }}</h3>
-        <div class="fm-utk-text"><slot /></div>
-        <div class="fm-utk-links">
-          <a v-for="link in utk.links" :key="link.link" :href="link.link" target="_blank" rel="noopener">{{ link.text }}</a>
+        <div class="fm-utk-about">
+          <h3 class="fm-utk-name">{{ utk.name }}</h3>
+          <div class="fm-utk-text"><slot /></div>
+          <div class="fm-utk-links">
+            <a v-for="link in utk.links" :key="link.link" :href="link.link" target="_blank" rel="noopener">{{ link.text }}</a>
+          </div>
         </div>
         <UtkWheel ref="wheel" class="fm-utk-wheel" />
       </article>
@@ -137,10 +141,12 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
+/* The wheel's size, which is also the height of the three rows beside it: three 70px rows and two 6px gaps. */
 .fm-utk {
+  --fm-utk-h: 222px;
   position: relative;
   display: grid;
-  gap: 24px;
+  gap: 16px;
 }
 
 .fm-utk-arrows {
@@ -155,7 +161,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .fm-utk-arrow {
   fill: none;
   stroke: var(--a-l);
-  stroke-width: 2;
+  stroke-width: 1.75;
   stroke-linecap: round;
 }
 
@@ -171,47 +177,47 @@ onBeforeUnmount(() => observer?.disconnect())
   fill: var(--a-d);
 }
 
-/* UTK on the left, the cards on the right, close together (owner), with room between them for the arrows. The
-   cards set the section's height, and the wheel grows into what UTK's note leaves of it (up to the column's
-   width), so the cards end level with the wheel's foot (owner). */
-@media (min-width: 960px) {
-  .fm-utk {
-    grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
-    column-gap: 72px;
-  }
+/* UTK's note and the wheel side by side; on a phone, the wheel goes under the note. */
+.fm-utk-main {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
 
+@media (min-width: 640px) {
   .fm-utk-main {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 280px) var(--fm-utk-h);
+    gap: 16px;
+    align-items: center;
+    justify-content: start;
   }
+}
 
-  .fm-utk-main > .fm-utk-links {
-    margin-bottom: 12px;
-  }
+.fm-utk-main .fm-utk-wheel {
+  width: var(--fm-utk-h);
+}
 
-  .fm-utk-main .fm-utk-wheel {
-    flex: 1 1 0;
-    width: auto;
-    min-height: 0;
-    max-width: 100%;
-    max-height: 330px;
-    margin: auto auto 0;
+/* From WIDE up, the rows sit to the right, with room between them and the wheel for the arrows. */
+@media (min-width: 1100px) {
+  .fm-utk {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 56px;
   }
 }
 
 .fm-utk-name {
-  margin: 0 0 2px;
+  margin: 0;
   border: 0;
   padding: 0;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .fm-utk-text {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--vp-c-text-2);
 }
 
@@ -221,25 +227,21 @@ onBeforeUnmount(() => observer?.disconnect())
   line-height: inherit;
 }
 
-.fm-utk-wheel {
-  max-width: 330px;
-  margin: 16px auto;
-}
-
 /* Plain links, centered under their text (owner). The page's link rule outranks a plain class, so the color
    and underline are set here. */
 .fm-utk-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px 20px;
-  margin-top: 4px;
+  gap: 0 16px;
+  margin-top: 2px;
 }
 
 .fm-utk-links a {
   color: var(--vp-c-brand-1);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1.45;
   text-decoration: none;
 }
 
@@ -247,31 +249,45 @@ onBeforeUnmount(() => observer?.disconnect())
   text-decoration: underline;
 }
 
+/* Capped so that, when the rows go under the wheel on a narrower screen, each thumbnail stays near its text. */
 .fm-utk-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  max-width: 600px;
 }
 
 .fm-utk-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 86px;
   gap: 12px;
+  align-items: center;
+  min-height: 70px;
 }
 
-@media (min-width: 640px) {
-  .fm-utk-card {
-    /* The media column shrinks with the card on a narrower laptop screen, so the text keeps a readable width. */
-    grid-template-columns: minmax(0, 1fr) clamp(150px, 28%, 190px);
-    gap: 16px;
-    align-items: center;
-  }
+/* The thumbnails: the clips at their own shape, the picture cropped to it, all 86x70. */
+.fm-utk-card :deep(.fm-loop) {
+  border-radius: var(--utk-radius-sm);
+}
+
+.fm-utk-card :deep(.fm-loop-toggle) {
+  right: 3px;
+  bottom: 3px;
+  padding: 4px;
+}
+
+.fm-utk-card :deep(.fm-loop-toggle svg) {
+  width: 10px;
+  height: 10px;
 }
 
 .fm-utk-picture {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 86px;
+  height: 70px;
+  object-fit: cover;
+  object-position: left center;
   border: 1px solid var(--vp-c-divider);
-  border-radius: var(--utk-radius);
+  border-radius: var(--utk-radius-sm);
 }
 </style>
