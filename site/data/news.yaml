@@ -1,0 +1,227 @@
+# Recent updates on the home page, newest first. date: YYYY-MM. text: Markdown (bold, links).
+# link: where the update points (a full URL, or a path on this site such as /courses/cs424-fall-2026/).
+- date: '2026-12'
+  text: "PRESAGE funded by NSF!"
+  link: "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2609250"
+- date: '2026-08'
+  text: "CS424 Fall 2026 course website is now online"
+  link: "/courses/cs424-fall-2026/"
+- date: '2026-08'
+  text: "'Visualizing Infrastructures for Vigorous Environmental Science in Chicago Public Schools' funded by the Spencer Foundation!"
+- date: '2026-02'
+  text: "'Occlusion-Free Conformal Lensing for Spatiotemporal Visualization in 3D Urban Analytics' accepted at IEEE VR 2026!"
+  link: "https://arxiv.org/abs/2602.03743"
+- date: '2026-01'
+  text: "The website for CS 524 - Big Data Visualization and Analytics website is now live."
+  link: "/courses/cs524-spring-2026/"
+- date: '2025-11'
+  text: "'A Neural Field-Based Approach for View Computation & Data Exploration in 3D Urban Environments' accepted to TVCG!"
+  link: "https://urbantk.org/neural-3d"
+- date: '2025-08'
+  text: "CS424 Fall 2025 course website is now online"
+  link: "/courses/cs424-fall-2025/"
+- date: '2025-08'
+  text: "Three full papers accepted at IEEE VIS 2025! Urbanite, VA-Blueprint, and StreetWeave!"
+  link: "https://urbantk.org/2025/08/three-papers-accepted-to-ieee-vis-2025/"
+- date: '2025-05'
+  text: "'VIGMA: An Open-Access Framework for Visual Gait and Motion Analytics' has been accepted for publication in TVCG!"
+  link: "https://github.com/komar41/vigma"
+- date: '2025-02'
+  text: "We are hiring a full-time Research Software Engineer for the OSCUR project."
+  link: "https://oscur.org/research-software-engineer-uic/"
+- date: '2025-01'
+  text: "The website for CS 424 - Visualization and Visual Analytics website is now live."
+  link: "/courses/cs424-spring-2025/"
+- date: '2024-10'
+  text: "'The Future of Urban Accessibility: The Role of AI' paper is now online!"
+  link: "https://dl.acm.org/doi/10.1145/3663548.3688550"
+- date: '2024-10'
+  text: "I will be presenting our work on Urban Computing for Climate and Environmental Justice at the Viz4Climate + Sustainability workshop."
+  link: "https://arxiv.org/abs/2410.04318"
+- date: '2024-09'
+  text: "Gave a talk on our EJ work at the EPA Office of Research and Development (ORD), with Fusi, Cailas & Derrible: 'Intersecting Open Data, Public Participation, and Technology Design to Promote EJ'"
+- date: '2024-09'
+  text: "'Putting the Environment Back in “Environmental Justice”: A Dual Approach for Area Identification' accepted to the Environmental Justice journal."
+  link: "https://www.liebertpub.com/doi/full/10.1089/env.2023.0028"
+- date: '2024-08'
+  text: "Our work on urban computing and the OSCUR project have been featured in UIC Today!"
+  link: "https://today.uic.edu/uic-researchers-join-national-project-to-turn-urban-data-into-healthier-cities/"
+- date: '2024-08'
+  text: "The 4th Annual Workshop on The Future of Urban Accessibility accepted to ASSETS'24!"
+  link: "https://accessiblecities.github.io/UrbanAccess2024/"
+- date: '2024-08'
+  text: "The website for CS 524 - Big Data Visualization and Analytics website is now live."
+  link: "/courses/cs524-fall-2024/"
+- date: '2024-07'
+  text: "'Cyberinfrastructure to Catalyze and Sustain the Urban Computing Community' awarded by NSF!"
+  link: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2411223&HistoricalAwards=false"
+- date: '2024-07'
+  text: "'Curio: A Dataflow-Based Framework for Collaborative Urban Visual Analytics' accepted at IEEE VIS 2024 as full paper!"
+  link: "https://urbantk.org/curio"
+- date: '2024-07'
+  text: "'Assessing the Landscape of Toolkits, Frameworks, and Authoring Tools for Urban Visual Analytics Systems' accepted to Computers & Graphics!"
+  link: "https://doi.org/10.1016/j.cag.2024.104013"
+- date: '2024-04'
+  text: "'The State of the Art in Visual Analytics for 3D Urban Data' accepted as a STAR paper at EuroVis 2024."
+  link: "https://urbantk.org/survey-3d"
+- date: '2024-02'
+  text: "Deep Umbra: A Generative Approach for Sunlight Access Computation in Urban Spaces accepted to IEEE Transactions on Big Data!"
+  link: "https://arxiv.org/abs/2402.17169"
+- date: '2024-02'
+  text: "Gave a talk at the US Census Bureau on urban data and computer vision for urban accessibility."
+- date: '2024-01'
+  text: "CS 425 - Computer Graphics I (Spring 2024) website."
+  link: "/courses/cs425-spring-2024/"
+- date: '2023-11'
+  text: "'Visual Analytics for Profiling Land Use Changes' wins Best Paper Honorable Mention at SIBGRAPI 2023! 🏆"
+  link: "https://sibgrapi.sbc.org.br/sibgrapi2023/"
+- date: '2023-10'
+  text: "Our work on maps to tackle inequalities was featured on UIC Today."
+  link: "https://today.uic.edu/using-maps-to-fight-inequities/"
+- date: '2023-10'
+  text: "'High-level Grammars for Visualization and Visual Analytics' tutorial accepted to SIBGRAPI 2023."
+- date: '2023-09'
+  text: "Research Infrastructure: MRI: Track 2 Acquisition of Data Observation and Computation Collaboratory (DOCC) awarded by NSF (PI: Andrew E Johnson)"
+- date: '2023-09'
+  text: "Center for Clean Energy and Equitable Transportation Solutions (CLEETS) awarded by NSF (PI: Ashish Sharma)"
+  link: "https://www.cleets-global-center.org/"
+- date: '2023-08'
+  text: "'ProWis: A visual approach for building, managing, and analyzing weather simulation ensembles at runtime' wins Best Paper Honorable Mention at IEEE VIS 2023! 🏆"
+  link: "https://ieeevis.org/year/2023/info/awards/best-paper-awards"
+- date: '2023-08'
+  text: "CS 424 - Visualization & Visual Analytics (Fall 2023) website."
+  link: "/courses/cs424-fall-2023/"
+- date: '2023-08'
+  text: "'Environmental Justice through Community-Policy Participatory Partnerships' accepted to the Journal of Environmental Protection!"
+  link: "https://www.scirp.org/journal/paperinformation.aspx?paperid=126993"
+- date: '2023-07'
+  text: "Two full papers accepted at VIS 2023! 'The Urban Toolkit: A Grammar-based Framework for Urban Visual Analytics' and 'ProWis: A visual approach for building, managing, and analyzing weather simulation ensembles at runtime'."
+- date: '2023-07'
+  text: "Two full papers accepted at Sibgrapi 2023! 'Visual Analytics for Profiling Land Use Changes' and 'Visual Analytics Using Heterogeneous Urban Data'."
+- date: '2023-04'
+  text: "'Does a quieter city mean less complaints? The sounds of New York City during COVID-19 lockdown' accepted at ICASSP 2023"
+- date: '2023-03'
+  text: "Selected as a National Academy of Sciences Kavli Fellow"
+  link: "http://www.nasonline.org/programs/kavli-frontiers-of-science/news/2022-kavli-fellows.html"
+- date: '2023-03'
+  text: "'Mapping the Walk' covered by MIT News."
+  link: "https://news.mit.edu/2023/open-source-tool-mapping-sidewalks-0315"
+- date: '2023-02'
+  text: "'Mapping the Walk: A Scalable Computer Vision Approach for Generating Sidewalk Network Datasets from Aerial Imagery' accepted at the Computers, Environment and Urban Systems journal."
+  link: "https://www.sciencedirect.com/science/article/pii/S0198971523000133?dgcid=coauthor"
+- date: '2023-02'
+  text: "I will be serving in two IEEE VIS 2023 program committees -- full & short papers."
+- date: '2023-01'
+  text: "CS 524 - Big Data Visualization & Visual Analytics (Spring 2023) website."
+  link: "/courses/cs524-spring-2023/"
+- date: '2022-12'
+  text: "CS 424 final project gallery."
+  link: "/courses/cs424-fall-2022/#final-project-gallery"
+- date: '2022-12'
+  text: "'Impact Measurement for At-Grade Crossings Analysis and Prioritization' project funded by IDOT ($264k total)."
+- date: '2022-11'
+  text: "'Mapping Sidewalk Fall Risks Using Big Data and Machine Learning' talk at Gerontological Society of America Annual Scientific Meeting."
+  link: "https://www.eventscribe.net/2022/GSA2022/"
+- date: '2022-11'
+  text: "EuroVis 2023 full papers program committee member."
+  link: "https://conferences.eg.org/eurovis2023/organization/"
+- date: '2022-09'
+  text: "Data readiness for 'Perturbation training for enhancing stability and limb support control for fall-risk reduction among stroke survivors' (PI: Prof. Tanvi Bhatt) project funded by NIH ($300k total)."
+- date: '2022-09'
+  text: "CS 424 - Visualization & Visual Analytics (Fall 2022) website."
+  link: "/courses/cs424-fall-2022/"
+- date: '2022-07'
+  text: "I am co-organizing the 1st Workshop on The Future of Urban Accessibility at ASSETS'22."
+  link: "https://accessiblecities.github.io/UrbanAccess2022/"
+- date: '2022-07'
+  text: "'A Comparison of Spatiotemporal Visualizations for 3D Urban Analytics' accepted to IEEE VIS 2022."
+  link: "https://arxiv.org/abs/2208.05370"
+- date: '2022-07'
+  text: "'A Comparative Study of Methods for the Visualization of Probability Distributions of Geographical Data' accepted to Multimodal Technologies and Interaction journal."
+- date: '2022-07'
+  text: "Invited urban visualization talk at the National Academy of Science - Kavli Frontiers of Science Symposium"
+- date: '2022-04'
+  text: "'Near-fall detection in unexpectes slips among older adults' accepted to Sensors journal."
+  link: "https://pubmed.ncbi.nlm.nih.gov/35591025/"
+- date: '2022-03'
+  text: "SIBGRAPI 2022 program co-chair."
+  link: "https://www.natalnet.br/sibgrapi2022/"
+- date: '2022-03'
+  text: "'Urban Rhapsody: Large-scale Visual Exploration of Urban Soundscapes' accepted to EuroVis 2022."
+- date: '2022-02'
+  text: "'A Tale of Two Centers: Visual Exploration of Health Disparities in Cancer Care' accepted to IEEE PacificVis 2022."
+- date: '2022-01'
+  text: "Interview on Univision Chicago on environmental justice work."
+  link: "https://www.univision.com/local/chicago-wgbo/escuelas-y-comunidades-latinas-en-chicago-son-las-mas-afectadas-por-la-contaminacion-segun-estudio-video"
+- date: '2022-01'
+  text: "X-Weather accepted to Computers & Graphics journal."
+  link: "https://doi.org/10.1016/j.cag.2022.01.007"
+- date: '2022-01'
+  text: "CitySurfaces accepted to Sustainable Cities and Society journal."
+  link: "https://dx.doi.org/10.1016/j.scs.2021.103630"
+- date: '2022-01'
+  text: "IEEE VIS 2022 full papers program committee member."
+  link: "http://ieeevis.org/year/2022/"
+- date: '2021-12'
+  text: "I am co-organizing the 'Future of Global‑Scale Spatial Data Collection and Analyses on Urban (in)Accessibility for People with Disabilities' workshop at SDSS 2021"
+  link: "http://wp1066709.server-he.de/sdss2021/"
+- date: '2021-12'
+  text: "'Sidewalk Measurements from Satellite Images: Preliminary Findings' and 'Visualizing Environmental Justice Issues in Urban Areas with a Community-based Approach' accepted to Spatial Data Science Symposium."
+  link: "/publications/"
+- date: '2021-11'
+  text: "'Transportation Scenario Planning with Graph Neural Networks' accepted to UrbComp 2021 and 'COVID-19 EnsembleVis: Visual Analysis of County-level Ensemble Forecast Models' accepted to VAHC 2021"
+  link: "/publications/"
+- date: '2021-10'
+  text: "EuroVis 2022 full papers program committee member."
+  link: "https://conferences.eg.org/eurovis2022/organization/"
+- date: '2021-10'
+  text: "I am co-organizing the IEEE VIS 2021 Chicago Satellite Event"
+  link: "https://www.evl.uic.edu/vis-chicago/"
+- date: '2021-07'
+  text: "Paper 'UrbanRama: Navigating Cities in Virtual Reality' accepted to TVCG!"
+  link: "/publications/urbanrama/"
+- date: '2021-03'
+  text: "CS 594 - Big Data Visualization and Analytics (Fall 2021) website."
+  link: "/courses/cs594-fall-2021/"
+- date: '2020-12'
+  text: "CS 425 - Computer Graphics I (Spring 2021) website."
+  link: "/courses/cs425-spring-2021/"
+- date: '2020-09'
+  text: "I will be joining the **Dept. of Computer Science at the University of Illinois at Chicago** in October 2020 as an Assistant Professor!"
+  link: "https://cs.uic.edu/news-stories/cs-department-welcomes-three-new-faculty-members/"
+- date: '2020-05'
+  text: "New shadow data for Chicago, Los Angeles, Washington D.C. and Boston."
+  link: "https://vgc.poly.edu/projects/shadows/?city=chi&day=jun-21"
+- date: '2019-12'
+  text: "Paper 'Urban Mosaic: Visual Exploration of Streetscapes Using Large-Scale Image Data ' accepted to CHI 2020!"
+  link: "/publications/urban-mosaic/"
+- date: '2019-11'
+  text: "Paper 'Learning Geo-Contextual Embeddings for Commuting Flow Prediction' accepted to AAAI 2020!"
+  link: "/publications/gmel/"
+- date: '2018-08'
+  text: "Successfully defended my Ph.D.!"
+  link: "/publications/phd-dissertation/"
+- date: '2018-06'
+  text: "SIGMOD 2018 Best Demo Award for the paper 'Interactive Visual Exploration of Spatio-Temporal Urban Data Sets using Urbane'"
+  link: "https://sigmod.org/sigmod-awards/sigmod-best-demonstration-award/"
+- date: '2018-05'
+  text: "Pearl Brownstein Doctoral Research Award: Doctoral research that shows the greatest promise, given by NYU in 2018."
+  link: "http://engineering.nyu.edu/academics/departments/computer-science-engineering/student-awards"
+- date: '2017-11'
+  text: "Urban Pulse featured on GCN."
+  link: "https://gcn.com/blogs/emerging-tech/2017/11/urban-pulse.aspx"
+- date: '2017-09'
+  text: "Urban Pulse featured on Architectural Digest."
+  link: "https://www.architecturaldigest.com/story/urban-pulse-uses-social-media-data-to-show-cities-in-a-new-light"
+- date: '2017-09'
+  text: "Urban Pulse featured on Curbed."
+  link: "https://www.curbed.com/2017/9/22/16350214/urban-pulse-planning-design-cities-nyu"
+- date: '2017-08'
+  text: "Urban Pulse code is now available on github, with a new web interface."
+  link: "https://github.com/ViDA-NYU/urban-pulse"
+- date: '2016-12'
+  text: "Shadow project featured on The New York Times (and later featured on several websites)."
+  link: "https://www.nytimes.com/interactive/2016/12/21/upshot/Mapping-the-Shadows-of-New-York-City.html"
+- date: '2016-10'
+  text: "Urban Pulse featured on The Economist."
+  link: "https://www.economist.com/news/science-and-technology/21709002-places-people-have-pulsesif-only-you-know-how-measure-them-listen"

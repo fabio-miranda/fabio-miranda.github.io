@@ -1,0 +1,19 @@
+{
+  "name": "fmiranda.me",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev site",
+    "build": "vitepress build site",
+    "preview": "vitepress preview site",
+    "check": "node scripts/check/dist.mjs"
+  },
+  "devDependencies": {
+    "@retorquere/bibtex-parser": "^11.0.0",
+    "culori": "^4.0.2",
+    "js-yaml": "^4.3.2",
+    "markdown-it": "^14.1.0",
+    "vitepress": "^1.6.4",
+    "zod": "^4.6.5"
+  }
+}

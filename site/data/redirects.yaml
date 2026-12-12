@@ -1,0 +1,14 @@
+# Old pages that now forward elsewhere. GitHub Pages has no server-side redirects, so the build writes a small
+# forwarding page at each `from`.
+- from: /services/
+  to: /
+- from: /research/
+  to: /
+- from: /projects/
+  to: /
+- from: /projects/color-gamut/
+  to: /
+- from: /phd-dissertation/
+  to: /publications/phd-dissertation/
+- from: /team/
+  to: https://urbantk.org/team/

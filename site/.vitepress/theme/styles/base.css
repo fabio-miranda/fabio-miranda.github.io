@@ -1,0 +1,192 @@
+/* Layout: keep the footer at the bottom of short pages. */
+#app,
+.Layout,
+.VPContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.Layout {
+  min-height: 100dvh;
+}
+
+.Layout .VPContent {
+  flex: 1 0 auto;
+}
+
+/* Home hero: name, role, bio and links on the left; the photo (HeroPhoto, in the image slot) on the right. */
+.VPHome .VPHero {
+  padding-top: 72px;
+  padding-bottom: 16px;
+}
+
+.VPHero .actions .VPButton {
+  min-width: 96px;
+  padding: 0 14px;
+  text-align: center;
+}
+
+.VPHero .text {
+  margin-top: 4px;
+  font-size: 22px !important;
+  line-height: 1.35 !important;
+  font-weight: 650 !important;
+  color: var(--vp-c-text-1);
+}
+
+.VPHero .tagline {
+  padding-top: 4px !important;
+  font-size: 17px !important;
+  line-height: 1.5 !important;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+@media (min-width: 960px) {
+  .VPHero .name {
+    font-size: 48px !important;
+    line-height: 1.12 !important;
+  }
+
+  .VPHero .text {
+    font-size: 26px !important;
+  }
+
+  .VPHero.has-image .main {
+    width: calc(100% - 420px);
+    max-width: 680px;
+  }
+}
+
+/* The photo replaces VitePress's hero image: no glow behind it, and it keeps its own size. */
+.VPHero.has-image .image-bg {
+  display: none;
+}
+
+.VPHero.has-image .image {
+  margin: 0 0 24px;
+}
+
+.VPHero.has-image .image-container {
+  width: 100%;
+  height: auto;
+  transform: none;
+}
+
+@media (min-width: 960px) {
+  .VPHero.has-image .image {
+    flex-grow: 1;
+    align-self: flex-start;
+    margin: 8px 0 0 32px;
+  }
+}
+
+/* Keep the appearance toggle in the bar instead of the "..." menu (as on urbantk.org). */
+@media (min-width: 768px) {
+  .VPNavBar .VPNavBarAppearance {
+    display: flex !important;
+    align-items: center;
+  }
+
+  .VPNavBar .VPNavBarExtra {
+    display: none !important;
+  }
+}
+
+/* Shared building blocks, from urbantk.org. */
+.utk-container {
+  max-width: var(--utk-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.utk-section {
+  padding: 48px 0 8px;
+}
+
+.utk-section-header {
+  margin-bottom: 24px;
+}
+
+.utk-section-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: var(--vp-c-brand-1);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.utk-section-divider {
+  width: 72px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vp-c-brand-2), var(--vp-c-brand-1));
+}
+
+.utk-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  min-height: 40px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.utk-button:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+.utk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.utk-link-more {
+  display: inline-flex;
+  margin-top: 20px;
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.utk-link-more:hover {
+  text-decoration: underline !important;
+}
+
+/* Course pages and plain pages read better a little narrower than the default doc width. */
+.VPDoc .content-container {
+  max-width: var(--utk-text-max) !important;
+}
+
+.vp-doc img {
+  border-radius: var(--utk-radius-sm);
+}
+
+/* Course pages have wide tables (schedules); let them scroll instead of squeezing. */
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+}
