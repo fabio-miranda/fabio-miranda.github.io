@@ -62,7 +62,6 @@ const C = SIZE / 2
   width: 100%;
   aspect-ratio: 1;
   margin: 0 auto;
-  container-type: inline-size;
 }
 
 .fm-wheel-arc {

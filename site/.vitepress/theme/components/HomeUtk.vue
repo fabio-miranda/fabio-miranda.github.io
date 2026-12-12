@@ -171,12 +171,13 @@ onBeforeUnmount(() => observer?.disconnect())
   fill: var(--a-d);
 }
 
-/* UTK on the left, the cards on the right, with room between them for the arrows. Both columns span the same
-   height: the wheel sits at the foot of UTK's column, and the cards spread from its top to its foot. */
+/* UTK on the left, the cards on the right, close together (owner), with room between them for the arrows. The
+   cards set the section's height, and the wheel grows into what UTK's note leaves of it (up to the column's
+   width), so the cards end level with the wheel's foot (owner). */
 @media (min-width: 960px) {
   .fm-utk {
     grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
-    column-gap: 88px;
+    column-gap: 72px;
   }
 
   .fm-utk-main {
@@ -185,20 +186,21 @@ onBeforeUnmount(() => observer?.disconnect())
   }
 
   .fm-utk-main > .fm-utk-links {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .fm-utk-main .fm-utk-wheel {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 330px;
     margin: auto auto 0;
-  }
-
-  .fm-utk-cards {
-    justify-content: space-between;
   }
 }
 
 .fm-utk-name {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   border: 0;
   padding: 0;
   font-size: 20px;
@@ -209,7 +211,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .fm-utk-text {
   margin: 0;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--vp-c-text-2);
 }
 
@@ -231,7 +233,7 @@ onBeforeUnmount(() => observer?.disconnect())
   flex-wrap: wrap;
   justify-content: center;
   gap: 2px 20px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .fm-utk-links a {
@@ -248,7 +250,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .fm-utk-cards {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 }
 
 .fm-utk-card {
@@ -259,8 +261,8 @@ onBeforeUnmount(() => observer?.disconnect())
 @media (min-width: 640px) {
   .fm-utk-card {
     /* The media column shrinks with the card on a narrower laptop screen, so the text keeps a readable width. */
-    grid-template-columns: minmax(0, 1fr) clamp(170px, 34%, 225px);
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 28%, 190px);
+    gap: 16px;
     align-items: center;
   }
 }
