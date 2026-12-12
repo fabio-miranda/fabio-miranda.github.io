@@ -6,20 +6,19 @@ import HomeSection from './HomeSection.vue'
 import LoopVideo from './LoopVideo.vue'
 import UtkWheel from './UtkWheel.vue'
 
-// The Urban Toolkit section, kept short (owner): UTK on the left (its note is the slot, written in index.md, with
-// its links), the UTK wheel beside it, and one row per category the home page shows, stacked as tall as the
-// wheel (owner). On a wide screen an arrow joins each row to its category's arc, drawn once the page is laid out
-// (frontmatter `utk` and `cards`). Each row's clip or picture is a small thumbnail of the same size.
-interface Link {
-  text: string
-  link: string
-}
+// The Urban Toolkit section, kept short (owner): UTK on the left (its note is the slot, written in index.md), the
+// UTK wheel beside it, and one row per category the home page shows, stacked as tall as the wheel (owner). Each
+// row's name is its only link (owner). On a wide screen an arrow joins each row to its category's arc, drawn
+// once the page is laid out (frontmatter `utk` and `cards`). Each row's clip or picture is a small thumbnail of
+// the same size.
 interface Card {
   // A category id from urbantk.org's categories.yaml: the arc the row's arrow starts from.
   category: string
   name: string
+  link: string
+  // A second name shown after the linked one, unlinked.
+  also?: string
   text: string
-  links: Link[]
   video?: string
   poster?: string
   label?: string
@@ -38,7 +37,7 @@ interface Arrow {
 const WIDE = '(min-width: 1100px)'
 
 const { frontmatter } = useData()
-const utk = frontmatter.value.utk as { name: string; links: Link[] }
+const utk = frontmatter.value.utk as { name: string }
 const cards = (frontmatter.value.cards ?? []) as Card[]
 
 const grid = ref<HTMLElement | null>(null)
@@ -117,20 +116,17 @@ onBeforeUnmount(() => observer?.disconnect())
         <div class="fm-utk-about">
           <h3 class="fm-utk-name">{{ utk.name }}</h3>
           <div class="fm-utk-text"><slot /></div>
-          <div class="fm-utk-links">
-            <a v-for="link in utk.links" :key="link.link" :href="link.link" target="_blank" rel="noopener">{{ link.text }}</a>
-          </div>
         </div>
         <UtkWheel ref="wheel" class="fm-utk-wheel" />
       </article>
       <div class="fm-utk-cards">
         <article v-for="(card, i) in cards" :key="card.category" class="fm-utk-card">
           <div>
-            <h3 :ref="(el) => (targets[i] = el as HTMLElement | null)" class="fm-utk-name">{{ card.name }}</h3>
+            <h3 :ref="(el) => (targets[i] = el as HTMLElement | null)" class="fm-utk-name">
+              <a :href="card.link" target="_blank" rel="noopener">{{ card.name }}</a
+              ><template v-if="card.also"> + {{ card.also }}</template>
+            </h3>
             <p class="fm-utk-text">{{ card.text }}</p>
-            <div class="fm-utk-links">
-              <a v-for="link in card.links" :key="link.link" :href="link.link" target="_blank" rel="noopener">{{ link.text }}</a>
-            </div>
           </div>
           <LoopVideo v-if="card.video" :src="card.video" :poster="card.poster ?? ''" :label="card.label ?? card.name" :w="750" :h="608" />
           <img v-else-if="card.image" class="fm-utk-picture" :src="withBase(card.image)" :alt="card.alt ?? card.name" width="960" height="540" loading="lazy" />
@@ -227,25 +223,13 @@ onBeforeUnmount(() => observer?.disconnect())
   line-height: inherit;
 }
 
-/* Plain links, centered under their text (owner). The page's link rule outranks a plain class, so the color
-   and underline are set here. */
-.fm-utk-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 16px;
-  margin-top: 2px;
-}
-
-.fm-utk-links a {
+/* A row's linked name. The page's link rule outranks a plain class, so the color and underline are set here. */
+.fm-utk-name a {
   color: var(--vp-c-brand-1);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
   text-decoration: none;
 }
 
-.fm-utk-links a:hover {
+.fm-utk-name a:hover {
   text-decoration: underline;
 }
 
