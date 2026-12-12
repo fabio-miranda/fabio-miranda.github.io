@@ -18,10 +18,11 @@ const { frontmatter } = useData()
   text-align: left;
 }
 
+/* Sized so that, on a wide screen, the name and the bio are as tall as the photo beside them (owner). */
 .fm-bio p {
   margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
