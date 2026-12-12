@@ -13,7 +13,7 @@ const { frontmatter } = useData()
 
 <style scoped>
 .fm-bio {
-  max-width: 640px;
+  max-width: 860px;
   margin: 0 auto;
   text-align: left;
 }

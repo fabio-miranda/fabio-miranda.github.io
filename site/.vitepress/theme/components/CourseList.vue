@@ -7,6 +7,9 @@ import { data as courses } from '@data/courses.data'
 const props = defineProps<{ latest?: boolean }>()
 const { theme } = useData()
 const shown = computed(() => (props.latest ? courses.slice(0, theme.value.fm.coursesOnHome as number) : courses))
+// The card shows the code and term on their own line, so its title leaves them out.
+const name = (course: (typeof courses)[number]) =>
+  course.title.replace(`${course.code} - `, '').replace(` (${course.term})`, '')
 </script>
 
 <template>
@@ -14,7 +17,7 @@ const shown = computed(() => (props.latest ? courses.slice(0, theme.value.fm.cou
     <li v-for="course in shown" :key="course.url">
       <a :href="withBase(course.url)">
         <span class="fm-course-code">{{ course.code }}</span>
-        <span class="fm-course-title">{{ course.title }}</span>
+        <span class="fm-course-title">{{ name(course) }}</span>
         <span class="fm-course-term">{{ course.term }}</span>
       </a>
     </li>

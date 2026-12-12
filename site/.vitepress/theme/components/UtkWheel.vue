@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { data as wheel } from '@data/wheel.data'
-import { SIZE, CENTER_R } from '../node/wheel-size'
+import { SIZE, CENTER_R, LABEL_SIZE } from '../node/wheel-size'
 
 // The Urban Toolkit wheel: the UTK logo in the middle and one arc per urbantk.org category, each opening
 // urbantk.org's papers in that category. Each arc is its own full-size layer inside an HTML link, and only the
@@ -30,12 +30,12 @@ const C = SIZE / 2
       >
         <svg :viewBox="`0 0 ${SIZE} ${SIZE}`" aria-hidden="true">
           <path class="fm-wheel-sector" :d="arc.d" />
-          <text class="fm-wheel-label" text-anchor="middle">
+          <text class="fm-wheel-label" text-anchor="middle" :font-size="LABEL_SIZE">
             <tspan
               v-for="(line, i) in arc.lines"
               :key="i"
               :x="arc.x"
-              :y="arc.y + (i - (arc.lines.length - 1) / 2) * 17 + 5"
+              :y="arc.y + (i - (arc.lines.length - 1) / 2) * LABEL_SIZE * 1.1 + LABEL_SIZE * 0.35"
             >{{ line }}</tspan>
           </text>
         </svg>
@@ -60,7 +60,7 @@ const C = SIZE / 2
 .fm-wheel {
   position: relative;
   width: 100%;
-  max-width: 300px;
+  max-width: 200px;
   aspect-ratio: 1;
   margin: 0 auto;
   container-type: inline-size;
@@ -110,9 +110,8 @@ const C = SIZE / 2
 
 .fm-wheel-label {
   fill: var(--i-l);
-  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
 }
 
 .dark .fm-wheel-label {
