@@ -20,8 +20,8 @@ bio:
 # each joined by an arrow to that category's arc on the wheel (category: an id in urbantk.org's categories.yaml).
 utk:
   name: UTK
-# link: where the card's name goes; also: a second name shown after it, unlinked; logo: the tool's logo (the
-# same files as on urbantk.org), or monogram: letters shown in the category's color when it has none.
+# link: where the card's name goes; also: a second tool shown after it, with its own link; logo: the tool's logo
+# (the same files as on urbantk.org), or monogram: letters shown in the category's color when it has none.
 cards:
   - category: dataflow
     name: Curio
@@ -36,7 +36,7 @@ cards:
   - category: ai
     name: tile2net
     link: https://github.com/VIDA-NYU/tile2net
-    also: Sidewalk Stewards
+    also: { name: Sidewalk Stewards, link: "https://urbantk.org/sidewalk/" }
     monogram: t2n
     text: tile2net maps sidewalks, crosswalks, and footpaths from aerial imagery into a connected pedestrian network, and Sidewalk Stewards helps experts find and repair its topology errors.
 ---

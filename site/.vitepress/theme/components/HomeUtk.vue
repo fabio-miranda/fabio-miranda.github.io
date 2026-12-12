@@ -6,16 +6,16 @@ import HomeSection from './HomeSection.vue'
 import UtkWheel from './UtkWheel.vue'
 
 // The Urban Toolkit section, kept short (owner): UTK on the left (its note is the slot, written in index.md), the
-// UTK wheel beside it, and one row per category the home page shows: the tool's logo, its name (the row's only
-// link, owner) and a few lines about it. On a wide screen a straight, level arrow joins each row's logo to its
+// UTK wheel beside it, and one row per category the home page shows: the tool's logo, its linked name (the row's
+// only links, owner) and a few lines about it. On a wide screen a straight, level arrow joins each row's logo to its
 // category's arc, drawn once the page is laid out (frontmatter `utk` and `cards`).
 interface Card {
   // A category id from urbantk.org's categories.yaml: the arc the row's arrow starts from.
   category: string
   name: string
   link: string
-  // A second name shown after the linked one, unlinked.
-  also?: string
+  // A second tool shown after the first, with its own link.
+  also?: { name: string; link: string }
   // The tool's logo, or, for a tool without one, a few letters shown on its category's color.
   logo?: string
   monogram?: string
@@ -127,7 +127,9 @@ onBeforeUnmount(() => observer?.disconnect())
           <div>
             <h3 class="fm-utk-name">
               <a :href="card.link" target="_blank" rel="noopener">{{ card.name }}</a
-              ><template v-if="card.also"> + {{ card.also }}</template>
+              ><template v-if="card.also">
+                + <a :href="card.also.link" target="_blank" rel="noopener">{{ card.also.name }}</a></template
+              >
             </h3>
             <p class="fm-utk-text">{{ card.text }}</p>
           </div>
