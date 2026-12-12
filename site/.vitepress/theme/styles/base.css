@@ -35,30 +35,38 @@
   text-align: center;
 }
 
+.VPHero .name {
+  font-size: 30px !important;
+  line-height: 1.15 !important;
+}
+
 .VPHero .text {
-  margin-top: 4px;
-  font-size: 22px !important;
-  line-height: 1.35 !important;
-  font-weight: 650 !important;
+  margin-top: 2px;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
   color: var(--vp-c-text-1);
 }
 
 .VPHero .tagline {
-  padding-top: 4px !important;
-  font-size: 17px !important;
+  padding-top: 0 !important;
+  font-size: 15px !important;
   line-height: 1.5 !important;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--vp-c-text-2);
 }
 
 @media (min-width: 960px) {
   .VPHero .name {
-    font-size: 48px !important;
-    line-height: 1.12 !important;
+    font-size: 36px !important;
   }
 
   .VPHero .text {
-    font-size: 26px !important;
+    font-size: 19px !important;
+  }
+
+  .VPHero .tagline {
+    font-size: 16px !important;
   }
 
   .VPHero.has-image .main {
