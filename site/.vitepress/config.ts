@@ -39,7 +39,6 @@ export default defineConfig({
     outline: false,
     // Site settings read by the theme's components (the theme itself holds none).
     fm: {
-      newsOnHome: SITE.newsOnHome,
       papersOnHome: SITE.papersOnHome,
       coursesOnHome: SITE.coursesOnHome,
       institutions: SITE.institutions,

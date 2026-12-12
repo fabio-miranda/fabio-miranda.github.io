@@ -25,7 +25,7 @@ const shown = computed(() => (props.latest ? courses.slice(0, theme.value.fm.cou
 .fm-courses {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -39,7 +39,7 @@ const shown = computed(() => (props.latest ? courses.slice(0, theme.value.fm.cou
     'title title';
   gap: 4px 12px;
   height: 100%;
-  padding: 14px 18px;
+  padding: 10px 16px;
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--utk-radius);
   background: var(--vp-c-bg-soft);

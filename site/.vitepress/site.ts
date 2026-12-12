@@ -7,7 +7,6 @@ export const SITE = {
   // Open Graph image for pages that have none of their own.
   image: '/images/fabio-miranda-6-large.jpg',
   // How many items the home page shows before its "all" link.
-  newsOnHome: 8,
   papersOnHome: 10,
   coursesOnHome: 6,
   // The Urban Toolkit wheel: urbantk.org's categories, read at build time, each linking to its filtered papers.

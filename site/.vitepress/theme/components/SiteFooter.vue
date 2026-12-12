@@ -26,7 +26,7 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .utk-footer {
-  margin-top: 32px;
+  margin-top: 16px;
   border-top: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
 }
@@ -35,9 +35,9 @@ const year = new Date().getFullYear()
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding-top: 32px;
-  padding-bottom: 32px;
+  gap: 14px;
+  padding-top: 20px;
+  padding-bottom: 20px;
   text-align: center;
 }
 

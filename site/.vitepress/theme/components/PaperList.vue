@@ -42,7 +42,7 @@ const years = computed(() => {
 }
 
 .fm-papers-year h2 {
-  margin: 36px 0 4px;
+  margin: 24px 0 2px;
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--vp-c-brand-1);

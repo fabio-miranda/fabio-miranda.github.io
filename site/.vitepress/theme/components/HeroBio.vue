@@ -19,7 +19,7 @@ const { frontmatter } = useData()
 }
 
 .fm-bio p {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   font-size: 16px;
   line-height: 1.7;
   color: var(--vp-c-text-2);

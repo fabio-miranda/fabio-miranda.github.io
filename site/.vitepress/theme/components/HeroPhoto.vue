@@ -35,7 +35,7 @@ const { frontmatter } = useData()
 
 @media (min-width: 960px) {
   .fm-photo {
-    max-width: 380px;
+    max-width: 340px;
     margin: 0 0 0 auto;
   }
 }

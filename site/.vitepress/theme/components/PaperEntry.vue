@@ -60,7 +60,7 @@ const isMe = (author: string) => /^F(abio|\.)?\s*(M\.\s*)?Miranda$/.test(author.
 
 <style scoped>
 .utk-paper {
-  padding: 18px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -82,7 +82,7 @@ const isMe = (author: string) => /^F(abio|\.)?\s*(M\.\s*)?Miranda$/.test(author.
 
 .utk-paper-authors,
 .utk-paper-venue {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--vp-c-text-2);
@@ -109,7 +109,7 @@ const isMe = (author: string) => /^F(abio|\.)?\s*(M\.\s*)?Miranda$/.test(author.
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .utk-paper-link {

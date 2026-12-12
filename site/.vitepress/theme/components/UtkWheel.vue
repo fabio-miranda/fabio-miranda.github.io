@@ -60,7 +60,7 @@ const C = SIZE / 2
 .fm-wheel {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 300px;
   aspect-ratio: 1;
   margin: 0 auto;
   container-type: inline-size;

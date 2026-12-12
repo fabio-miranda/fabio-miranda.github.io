@@ -17,7 +17,7 @@ import UtkWheel from './UtkWheel.vue'
 <style scoped>
 .fm-utk {
   display: grid;
-  gap: 32px;
+  gap: 20px;
   align-items: center;
 }
 
@@ -28,13 +28,13 @@ import UtkWheel from './UtkWheel.vue'
 }
 
 .fm-utk-text :deep(p) {
-  margin: 0 0 12px;
+  margin: 0;
 }
 
 @media (min-width: 768px) {
   .fm-utk {
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
   }
 }
 </style>
