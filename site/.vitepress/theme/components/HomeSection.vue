@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress'
 
 // A home page section in urbantk.org's style: the title, its short gradient rule, the content, and an
-// optional "all" link at the end. An `aside` slot sits to the right of all of it on wide screens.
+// optional "all" link at the end. An `aside` slot takes the right half on wide screens.
 const props = defineProps<{ id: string; title: string; more?: string; moreText?: string }>()
 const moreHref = props.more ? (props.more.startsWith('http') ? props.more : withBase(props.more)) : null
 </script>
@@ -30,14 +30,14 @@ const moreHref = props.more ? (props.more.startsWith('http') ? props.more : with
 
 .fm-section-split {
   display: grid;
-  gap: 20px;
+  gap: 24px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .fm-section-split {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 32px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
   }
 }
 </style>

@@ -7,7 +7,7 @@ hero:
   name: Fabio Miranda
   photo: /images/fabio-miranda-6-large.jpg
   actions:
-    - theme: brand
+    - theme: alt
       text: UIC profile
       link: https://cs.uic.edu/profiles/miranda-fabio/
     - theme: alt
@@ -28,6 +28,19 @@ hero:
 bio:
   - I am an Assistant Professor in the Department of Computer Science at the University of Illinois Chicago, where I build systems and cyberinfrastructure that leverage AI to help scientists, planners, and communities make sense of urban data. My group develops open-source systems that bring together visualization, data management, machine learning, and large language models, so that large and heterogeneous urban data can be explored, modeled, and shared interactively. Much of this work is part of the Urban Toolkit, an ecosystem of frameworks, tools, and methods.
   - I work closely with architects, urban planners, climate scientists, occupational therapists, transportation specialists, and acoustics researchers, and our systems are used by experts in academia, industry, and government agencies. My work has been covered by The New York Times, The Economist, Univision, Architectural Digest, Curbed, FlowingData, and MIT News, among others. It has been funded by NSF, NIH, the Spencer Foundation, IDOT, and DPI, and has received the SIGMOD Best Demo Award and Best Paper Honorable Mentions at IEEE VIS and SIBGRAPI.
+# One of the Urban Toolkit's tools, beside the toolkit's note. The clip is the Curio guide's own, so it stays
+# current with the guide.
+curio:
+  kicker: One of the Urban Toolkit's tools
+  name: Curio
+  text: A dataflow-based framework for collaborative urban visual analytics. Experts build analyses as dataflows that mix code, grammars, and interactive views, with provenance tracked along the way.
+  video: https://curio.urbantk.org/media/visualization/autark.mp4
+  poster: https://curio.urbantk.org/media/visualization/autark.webp
+  label: A Curio dataflow loads Lower Manhattan from OpenStreetMap and draws a histogram of building heights and a map, linked so that brushing the lowest bars highlights those buildings on the map.
+  links:
+    - { text: Website, link: "https://curio.urbantk.org/" }
+    - { text: Try it, link: "https://flow.urbantk.org/" }
+    - { text: Code, link: "https://github.com/urban-toolkit/curio" }
 ---
 
 <HomeUtk>
