@@ -13,7 +13,7 @@ process.env.VITE_EXTRA_EXTENSIONS = 'ipynb,geojson,docx,pptx,xlsx,bib,tex'
 export default defineConfig({
   lang: 'en-US',
   title: SITE.title,
-  titleTemplate: ':title | Fabio Miranda',
+  titleTemplate: `:title | ${SITE.tabTitle}`,
   description: SITE.description,
   srcExclude: ['data/**'],
 
@@ -41,14 +41,16 @@ export default defineConfig({
     // Site settings read by the theme's components (the theme itself holds none).
     fm: {
       papersOnHome: SITE.papersOnHome,
+      grantsOnHome: SITE.grantsOnHome,
       coursesOnHome: SITE.coursesOnHome,
       institutions: SITE.institutions,
     },
   },
 
   transformPageData(pageData) {
-    // A paper's own page takes its title from the paper.
+    // A paper's own page takes its title from the paper, and the home page's is the tab title itself.
     if (pageData.params?.title) pageData.title = pageData.params.title
+    if (pageData.relativePath === 'index.md') pageData.title = SITE.tabTitle
     pageData.frontmatter.aside ??= false
     pageData.frontmatter.head ??= []
     pageData.frontmatter.head.push(...socialHead(pageData, SITE))

@@ -1,5 +1,4 @@
-# Current and previous grants, on the home page and /grants/, in this order (newest first).
-# Same schema as urbantk.org's site/data/grants.yaml, plus role, so entries copy between the two.
+# Current and previous grants, newest first: the first five on the home page, all of them on /grants/.
 # name: short name, shown bold and linked to url; without it the title is the bold part.
 # award: an NSF award number, linked to its NSF award page. start and end: years.
 # total: UIC's award in US dollars; share: my share of it (the CV is right when sources disagree).

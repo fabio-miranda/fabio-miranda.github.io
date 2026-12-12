@@ -16,8 +16,7 @@ export function pageUrl(relativePath: string, hostname: string): string {
 export function socialHead(pageData: PageData, site: HeadSite): HeadConfig[] {
   const fm = pageData.frontmatter
   const url = pageUrl(pageData.relativePath, site.hostname)
-  const isHome = pageData.relativePath === 'index.md'
-  const title = isHome ? site.title : pageData.title || site.title
+  const title = pageData.title || site.title
   const description = fm.description ?? pageData.description ?? site.description
   const image = new URL(fm.image ?? site.image, site.hostname).href
   return [

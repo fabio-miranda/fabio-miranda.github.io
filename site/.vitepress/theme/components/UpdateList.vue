@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { data as updates } from '@data/news.data'
 
 // Every update, newest first, in a frame that scrolls. Each month's name heads its first row only. An update
-// with a link is a link as a whole.
+// with a link ends with "Read more" (owner: the text itself is not a link).
 const rows = computed(() =>
   updates.map((update, i) => ({ ...update, showDate: i === 0 || updates[i - 1].date !== update.date })),
 )
@@ -14,10 +14,9 @@ const rows = computed(() =>
     <ol>
       <li v-for="(update, i) in rows" :key="i" :class="{ 'fm-update--first': update.showDate }">
         <time :datetime="update.date" :class="{ 'fm-update-repeat': !update.showDate }">{{ update.label }}</time>
-        <a v-if="update.link" class="fm-update-text fm-update-link" :href="update.link"
-          ><span v-html="update.html" /><span class="fm-update-arrow" aria-hidden="true">&rarr;</span></a
+        <span class="fm-update-text"
+          ><span v-html="update.html" /><a v-if="update.link" class="fm-update-more" :href="update.link">Read more</a></span
         >
-        <span v-else class="fm-update-text" v-html="update.html" />
       </li>
     </ol>
   </div>
@@ -78,19 +77,16 @@ const rows = computed(() =>
   color: var(--vp-c-text-1);
 }
 
-a.fm-update-link {
+.fm-update-more {
+  margin-left: 8px;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.2s;
+  white-space: nowrap;
 }
 
-a.fm-update-link:hover {
-  color: var(--vp-c-brand-1);
-}
-
-.fm-update-arrow {
-  margin-left: 6px;
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
+.fm-update-more:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 640px) {

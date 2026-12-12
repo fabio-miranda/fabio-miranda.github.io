@@ -1,12 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useData } from 'vitepress'
 import { data as grants } from '@data/grants.data'
 
-// Current and previous grants, newest first, in urbantk.org's funded-projects style plus the role.
+// Current and previous grants, newest first, each with its funder, years, amounts and role. `latest` shows only
+// the home page's first few; otherwise every grant.
+const props = defineProps<{ latest?: boolean }>()
+const { theme } = useData()
+const shown = computed(() => (props.latest ? grants.slice(0, theme.value.fm.grantsOnHome as number) : grants))
 </script>
 
 <template>
   <ul class="utk-grants vp-raw">
-    <li v-for="grant in grants" :key="grant.title">
+    <li v-for="grant in shown" :key="grant.title">
       <template v-if="grant.name">
         <a v-if="grant.url" class="utk-grant-name" :href="grant.url" target="_blank" rel="noopener">{{ grant.name }}</a>
         <strong v-else class="utk-grant-name">{{ grant.name }}</strong>: {{ grant.title }}

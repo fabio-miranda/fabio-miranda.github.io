@@ -1,6 +1,8 @@
 // Site-wide settings, shared by the config, the data loaders and the checks.
 export const SITE = {
   title: 'Fabio Miranda',
+  // The browser tab's title: the home page's whole title, and the end of every other page's (owner, 12-12).
+  tabTitle: 'fmiranda.me | Fabio Miranda | University of Illinois Chicago',
   description:
     'Fabio Miranda, Assistant Professor of Computer Science at the University of Illinois Chicago: systems and cyberinfrastructure that leverage AI to help make sense of urban data.',
   hostname: 'https://fmiranda.me',
@@ -8,6 +10,7 @@ export const SITE = {
   image: '/images/fabio-miranda-6-large.jpg',
   // How many items the home page shows before its "all" link.
   papersOnHome: 10,
+  grantsOnHome: 5,
   coursesOnHome: 6,
   // The Urban Toolkit wheel: urbantk.org's categories, read at build time, each linking to its filtered papers.
   utk: {

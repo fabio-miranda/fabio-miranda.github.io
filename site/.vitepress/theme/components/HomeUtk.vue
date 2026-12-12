@@ -7,15 +7,17 @@ import LoopVideo from './LoopVideo.vue'
 import UtkWheel from './UtkWheel.vue'
 
 // The Urban Toolkit section: UTK on the left (its note is the slot, written in index.md, then its links and the
-// UTK wheel), and on the right one card per category the home page shows, each holding some of its tools. On a
-// wide screen an arrow joins each card to its category's arc on the wheel, drawn once the page is laid out
-// (frontmatter `utk` and `cards`). Clips are cut at 750x608 and pictures are 16:9, the shapes the media column
-// is sized for.
+// UTK wheel), and on the right one card per category the home page shows. On a wide screen an arrow joins each
+// card to its category's arc on the wheel, drawn once the page is laid out, and the cards span the height of
+// UTK's column, from its name to the wheel's foot (owner) (frontmatter `utk` and `cards`). Clips are cut at
+// 750x608 and pictures are 16:9, the shapes the media column is sized for.
 interface Link {
   text: string
   link: string
 }
-interface Tool {
+interface Card {
+  // A category id from urbantk.org's categories.yaml: the arc the card's arrow starts from.
+  category: string
   name: string
   text: string
   links: Link[]
@@ -24,11 +26,6 @@ interface Tool {
   label?: string
   image?: string
   alt?: string
-}
-interface Card {
-  // A category id from urbantk.org's categories.yaml: the arc the card's arrow starts from.
-  category: string
-  tools: Tool[]
 }
 interface Arrow {
   id: string
@@ -39,13 +36,13 @@ interface Arrow {
 }
 
 const { frontmatter } = useData()
-const utk = frontmatter.value.utk as { kicker: string; name: string; links: Link[] }
+const utk = frontmatter.value.utk as { name: string; links: Link[] }
 const cards = (frontmatter.value.cards ?? []) as Card[]
 
 const grid = ref<HTMLElement | null>(null)
 const main = ref<HTMLElement | null>(null)
 const wheel = ref<{ $el: HTMLElement } | null>(null)
-// Each card's first tool name: where its arrow points.
+// Each card's name: where its arrow points.
 const targets: (HTMLElement | null)[] = []
 const arrows = ref<Arrow[]>([])
 
@@ -115,7 +112,6 @@ onBeforeUnmount(() => observer?.disconnect())
         </g>
       </svg>
       <article ref="main" class="fm-utk-main">
-        <p class="fm-utk-kicker">{{ utk.kicker }}</p>
         <h3 class="fm-utk-name">{{ utk.name }}</h3>
         <div class="fm-utk-text"><slot /></div>
         <div class="fm-utk-links">
@@ -125,21 +121,15 @@ onBeforeUnmount(() => observer?.disconnect())
       </article>
       <div class="fm-utk-cards">
         <article v-for="(card, i) in cards" :key="card.category" class="fm-utk-card">
-          <div class="fm-utk-card-text">
-            <div v-for="(tool, j) in card.tools" :key="tool.name" class="fm-utk-tool">
-              <h3 :ref="(el) => { if (j === 0) targets[i] = el as HTMLElement | null }" class="fm-utk-name">{{ tool.name }}</h3>
-              <p class="fm-utk-text">{{ tool.text }}</p>
-              <div class="fm-utk-links">
-                <a v-for="link in tool.links" :key="link.link" :href="link.link" target="_blank" rel="noopener">{{ link.text }}</a>
-              </div>
+          <div>
+            <h3 :ref="(el) => (targets[i] = el as HTMLElement | null)" class="fm-utk-name">{{ card.name }}</h3>
+            <p class="fm-utk-text">{{ card.text }}</p>
+            <div class="fm-utk-links">
+              <a v-for="link in card.links" :key="link.link" :href="link.link" target="_blank" rel="noopener">{{ link.text }}</a>
             </div>
           </div>
-          <div class="fm-utk-card-media">
-            <template v-for="tool in card.tools" :key="tool.name">
-              <LoopVideo v-if="tool.video" :src="tool.video" :poster="tool.poster ?? ''" :label="tool.label ?? tool.name" :w="750" :h="608" />
-              <img v-else-if="tool.image" :src="withBase(tool.image)" :alt="tool.alt ?? tool.name" width="960" height="540" loading="lazy" />
-            </template>
-          </div>
+          <LoopVideo v-if="card.video" :src="card.video" :poster="card.poster ?? ''" :label="card.label ?? card.name" :w="750" :h="608" />
+          <img v-else-if="card.image" class="fm-utk-picture" :src="withBase(card.image)" :alt="card.alt ?? card.name" width="960" height="540" loading="lazy" />
         </article>
       </div>
     </div>
@@ -181,8 +171,8 @@ onBeforeUnmount(() => observer?.disconnect())
   fill: var(--a-d);
 }
 
-/* UTK on the left, the cards on the right, with room between them for the arrows. The wheel is centered in the
-   height the note and its links leave free beside the cards. */
+/* UTK on the left, the cards on the right, with room between them for the arrows. Both columns span the same
+   height: the wheel sits at the foot of UTK's column, and the cards spread from its top to its foot. */
 @media (min-width: 960px) {
   .fm-utk {
     grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
@@ -194,18 +184,17 @@ onBeforeUnmount(() => observer?.disconnect())
     flex-direction: column;
   }
 
-  .fm-utk-main .fm-utk-wheel {
-    margin: auto;
+  .fm-utk-main > .fm-utk-links {
+    margin-bottom: 16px;
   }
-}
 
-.fm-utk-kicker {
-  margin: 0;
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  .fm-utk-main .fm-utk-wheel {
+    margin: auto auto 0;
+  }
+
+  .fm-utk-cards {
+    justify-content: space-between;
+  }
 }
 
 .fm-utk-name {
@@ -231,7 +220,7 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 .fm-utk-wheel {
-  max-width: 320px;
+  max-width: 330px;
   margin: 16px auto;
 }
 
@@ -259,7 +248,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .fm-utk-cards {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .fm-utk-card {
@@ -270,23 +259,13 @@ onBeforeUnmount(() => observer?.disconnect())
 @media (min-width: 640px) {
   .fm-utk-card {
     /* The media column shrinks with the card on a narrower laptop screen, so the text keeps a readable width. */
-    grid-template-columns: minmax(0, 1fr) clamp(170px, 36%, 250px);
+    grid-template-columns: minmax(0, 1fr) clamp(170px, 34%, 225px);
     gap: 20px;
     align-items: center;
   }
 }
 
-.fm-utk-tool + .fm-utk-tool {
-  margin-top: 14px;
-}
-
-.fm-utk-card-media {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.fm-utk-card-media img {
+.fm-utk-picture {
   display: block;
   width: 100%;
   height: auto;
