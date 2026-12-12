@@ -5,8 +5,6 @@ titleTemplate: false
 description: Fabio Miranda, Assistant Professor of Computer Science at the University of Illinois Chicago. Systems and cyberinfrastructure that leverage AI to help make sense of urban data.
 hero:
   name: Fabio Miranda
-  text: Assistant Professor of Computer Science
-  tagline: University of Illinois Chicago
   photo: /images/fabio-miranda-6-large.jpg
   actions:
     - theme: brand
